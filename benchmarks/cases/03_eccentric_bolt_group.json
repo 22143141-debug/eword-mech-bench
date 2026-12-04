@@ -1,0 +1,40 @@
+{
+  "caseId": "03_eccentric_bolt_group",
+  "domain": "eccentric_bolts",
+  "titleEn": "Eccentrically Loaded 4-Bolt Shear Group (Clearance-Fit Bolts): Preload & ISO Metric Selection",
+  "titleVi": "Bài toán Nhóm 4 bu-lông chịu tải phẳng lệch tâm (Lắp có khe hở): Lực xiết và Chọn bu-lông ISO",
+  "sourceReference": {
+    "course": "MEMD230323E — Mechanisms & Machine Elements Design (HCMUTE)",
+    "standards": ["ISO 724", "TCVN 1917"],
+    "referenceText": "Trinh Chat & Le Van Uyen, Design of Mechanical Transmission Systems, Vol. 2, Chapter 14"
+  },
+  "input": {
+    "forceFN": 12000.0,
+    "forceVectorN": { "Fx": 0.0, "Fy": -12000.0 },
+    "eccentricityLoMm": 300.0,
+    "boltCountZ": 4,
+    "slipSafetyFactorS": 1.2,
+    "frictionCoeffF": 0.15,
+    "frictionInterfacesI": 1,
+    "allowableTensileStressMPa": 120.0,
+    "bolts": [
+      { "id": "bolt-1", "xMm": -60.0, "yMm": 80.0 },
+      { "id": "bolt-2", "xMm": 60.0, "yMm": 80.0 },
+      { "id": "bolt-3", "xMm": 60.0, "yMm": -80.0 },
+      { "id": "bolt-4", "xMm": -60.0, "yMm": -80.0 }
+    ]
+  },
+  "numericalTargets": {
+    "torsionalMomentM": { "value": 3600000.0, "unit": "Nmm", "relTol": 0.01 },
+    "sumRadiusSquared": { "value": 40000.0, "unit": "mm^2", "relTol": 0.01 },
+    "directShearFF": { "value": 3000.0, "unit": "N", "relTol": 0.01 },
+    "momentShearFM": { "value": 9000.0, "unit": "N", "relTol": 0.01 },
+    "maxBoltShearFmax": { "value": 11063.453348751465, "unit": "N", "relTol": 0.01 },
+    "requiredPreloadV": { "value": 88507.62679001172, "unit": "N", "relTol": 0.01 },
+    "minCoreDiameterD1": { "value": 34.940286391167376, "unit": "mm", "relTol": 0.01 }
+  },
+  "standardSelections": {
+    "criticalBoltIds": ["bolt-2", "bolt-3"],
+    "recommendedStandardBolt": "M42"
+  }
+}

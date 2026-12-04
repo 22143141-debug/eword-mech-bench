@@ -1,0 +1,68 @@
+{
+  "caseId": "02_shaft_3d_macaulay",
+  "domain": "shaft_3d",
+  "titleEn": "3D Gearbox Intermediate Shaft: Support Reactions, Macaulay Internal Forces, and Von Mises Sizing",
+  "titleVi": "Bài toán Trục trung gian hộp giảm tốc 3D: Phản lực gối, Nội lực Macaulay và Tính đường kính theo Thuyết bền IV",
+  "sourceReference": {
+    "course": "MEMD230323E — Mechanisms & Machine Elements Design (HCMUTE)",
+    "standards": ["TCVN Standard Shaft Diameter Series (mm)"],
+    "referenceText": "Trinh Chat & Le Van Uyen, Design of Mechanical Transmission Systems, Vol. 1, Chapter 10"
+  },
+  "signConvention": {
+    "axes": "Oz along shaft from left to right (A->B->C->D); Oy downward (+Fr); Ox horizontal outward (+Ft).",
+    "reactions": "Rx and Ry follow global +Ox and +Oy directions; opposing bearing reactions are negative.",
+    "strengthTheory": "Von Mises (Theory IV): Mu = sqrt(Mx^2 + My^2), Mtd = sqrt(Mu^2 + 0.75 * Tz^2), d_min = (Mtd_max / (0.1 * [sigma]))^(1/3)."
+  },
+  "input": {
+    "lengthMm": 360.0,
+    "allowableBendingStressMPa": 60.0,
+    "supports": [
+      { "id": "A", "zMm": 0.0, "kind": "pinned" },
+      { "id": "D", "zMm": 360.0, "kind": "roller" }
+    ],
+    "gearLoads": [
+      {
+        "id": "B",
+        "kind": "helical_gear",
+        "zMm": 100.0,
+        "pitchDiameterMm": 80.0,
+        "FtN": 1500.0,
+        "FrN": 580.0,
+        "FaN": 400.0,
+        "MaSign": 1,
+        "torqueSign": 1
+      },
+      {
+        "id": "C",
+        "kind": "spur_gear",
+        "zMm": 240.0,
+        "pitchDiameterMm": 150.0,
+        "FtN": 800.0,
+        "FrN": 300.0,
+        "FaN": 0.0,
+        "MaSign": 1,
+        "torqueSign": -1
+      }
+    ]
+  },
+  "numericalTargets": {
+    "RxA": { "value": -1350.0, "unit": "N", "relTol": 0.01 },
+    "RyA": { "value": -474.44444444444446, "unit": "N", "relTol": 0.01 },
+    "RxD": { "value": -950.0, "unit": "N", "relTol": 0.01 },
+    "RyD": { "value": -405.55555555555554, "unit": "N", "relTol": 0.01 },
+    "MxAtBRight": { "value": 63444.444444444445, "unit": "Nmm", "relTol": 0.01 },
+    "MyAtB": { "value": 135000.0, "unit": "Nmm", "relTol": 0.01 },
+    "TzBetweenBC": { "value": 60000.0, "unit": "Nmm", "relTol": 0.01 },
+    "maxMtd": { "value": 157956.3152611006, "unit": "Nmm", "relTol": 0.01 },
+    "minRequiredDiameter": { "value": 29.748283701478638, "unit": "mm", "relTol": 0.01 }
+  },
+  "equilibriumConstraint": {
+    "kind": "shaft_3d_reactions",
+    "toleranceN": 1.0,
+    "toleranceNmm": 250.0
+  },
+  "standardSelections": {
+    "recommendedStandardDiameterMm": 30,
+    "recommendedDiameterWithKeywayMm": 32
+  }
+}

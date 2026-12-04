@@ -1,0 +1,104 @@
+{
+  "model": "demo-multimodal-llm-with-eword-verifier",
+  "notes": "Synthetic 2-turn trajectory illustrating common zero-shot LLM hallucinations (unit drift, reaction sign flip, non-standard bolt) and verifier-guided convergence on Turn 2.",
+  "runs": [
+    {
+      "caseId": "01_flat_belt_drive",
+      "turns": [
+        {
+          "numericalOutputs": {
+            "velocityV": { "value": 13.67, "unit": "m/s" },
+            "tangentialForceFt": { "value": 365.9, "unit": "N" },
+            "initialTensionF0": { "value": 500.0, "unit": "N" },
+            "tightSideForceF1": { "value": 682.9, "unit": "N" },
+            "slackSideForceF2": { "value": 317.1, "unit": "N" },
+            "shaftRadialForceFr": { "value": 961.1, "unit": "N" },
+            "wrapAngleAlpha1": { "value": 147.94, "unit": "deg" },
+            "beltLengthL": { "value": 2935.6, "unit": "mm" },
+            "bendingFrequency": { "value": 4.66, "unit": "Hz" },
+            "maxStressSigmaMax": { "value": 8.47, "unit": "MPa" },
+            "minFrictionCoeffFmin": { "value": 0.297, "unit": "1" }
+          },
+          "standardSelections": {
+            "eulerAntiSlipPassed": true,
+            "stressCheckPassed": true
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "02_shaft_3d_macaulay",
+      "turns": [
+        {
+          "numericalOutputs": {
+            "RxA": { "value": 1350.0, "unit": "N" },
+            "RyA": { "value": -474.44, "unit": "N" },
+            "RxD": { "value": -950.0, "unit": "N" },
+            "RyD": { "value": -405.56, "unit": "N" },
+            "MxAtBRight": { "value": 63444.4, "unit": "Nmm" },
+            "MyAtB": { "value": 135000.0, "unit": "Nmm" },
+            "TzBetweenBC": { "value": 60000.0, "unit": "Nmm" },
+            "maxMtd": { "value": 157.96, "unit": "Nm" },
+            "minRequiredDiameter": { "value": 29.75, "unit": "mm" }
+          },
+          "standardSelections": {
+            "recommendedStandardDiameterMm": 30,
+            "recommendedDiameterWithKeywayMm": 32
+          }
+        },
+        {
+          "numericalOutputs": {
+            "RxA": { "value": -1350.0, "unit": "N" },
+            "RyA": { "value": -474.44, "unit": "N" },
+            "RxD": { "value": -950.0, "unit": "N" },
+            "RyD": { "value": -405.56, "unit": "N" },
+            "MxAtBRight": { "value": 63444.4, "unit": "Nmm" },
+            "MyAtB": { "value": 135000.0, "unit": "Nmm" },
+            "TzBetweenBC": { "value": 60000.0, "unit": "Nmm" },
+            "maxMtd": { "value": 157956.3, "unit": "Nmm" },
+            "minRequiredDiameter": { "value": 29.75, "unit": "mm" }
+          },
+          "standardSelections": {
+            "recommendedStandardDiameterMm": 30,
+            "recommendedDiameterWithKeywayMm": 32
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "03_eccentric_bolt_group",
+      "turns": [
+        {
+          "numericalOutputs": {
+            "torsionalMomentM": { "value": 3600000.0, "unit": "Nmm" },
+            "sumRadiusSquared": { "value": 40000.0, "unit": "mm^2" },
+            "directShearFF": { "value": 3000.0, "unit": "N" },
+            "momentShearFM": { "value": 9000.0, "unit": "N" },
+            "maxBoltShearFmax": { "value": 11063.5, "unit": "N" },
+            "requiredPreloadV": { "value": 88507.6, "unit": "N" },
+            "minCoreDiameterD1": { "value": 34.94, "unit": "mm" }
+          },
+          "standardSelections": {
+            "criticalBoltIds": ["bolt-2", "bolt-3"],
+            "recommendedStandardBolt": "M36"
+          }
+        },
+        {
+          "numericalOutputs": {
+            "torsionalMomentM": { "value": 3600000.0, "unit": "Nmm" },
+            "sumRadiusSquared": { "value": 40000.0, "unit": "mm^2" },
+            "directShearFF": { "value": 3000.0, "unit": "N" },
+            "momentShearFM": { "value": 9000.0, "unit": "N" },
+            "maxBoltShearFmax": { "value": 11063.5, "unit": "N" },
+            "requiredPreloadV": { "value": 88507.6, "unit": "N" },
+            "minCoreDiameterD1": { "value": 34.94, "unit": "mm" }
+          },
+          "standardSelections": {
+            "criticalBoltIds": ["bolt-3", "bolt-2"],
+            "recommendedStandardBolt": "M42"
+          }
+        }
+      ]
+    }
+  ]
+}

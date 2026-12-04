@@ -1,0 +1,44 @@
+{
+  "caseId": "01_flat_belt_drive",
+  "domain": "belt_drive",
+  "titleEn": "Flat Belt Transmission: Velocity, Tensions, Euler Anti-Slip, and Bending Stress Verification",
+  "titleVi": "Bài toán Bộ truyền đai dẹt: Vận tốc, Lực căng, Điều kiện chống trượt Euler và Kiểm nghiệm ứng suất",
+  "sourceReference": {
+    "course": "MEMD230323E — Mechanisms & Machine Elements Design (HCMUTE)",
+    "standards": ["TCVN / Standard Flat Belt Design"],
+    "referenceText": "Trinh Chat & Le Van Uyen, Design of Mechanical Transmission Systems, Vol. 1, Chapter 6"
+  },
+  "input": {
+    "d1Mm": 180.0,
+    "d2Mm": 630.0,
+    "aMm": 800.0,
+    "n1Rpm": 1450.0,
+    "P1Kw": 5.0,
+    "widthBMm": 50.0,
+    "thicknessSMm": 5.0,
+    "areaAMm2": 250.0,
+    "sigma0MPa": 2.0,
+    "elasticModulusEMPa": 200.0,
+    "densityRhoKgPerM3": 1000.0,
+    "frictionCoeffF": 0.35,
+    "allowableStressMPa": 9.0,
+    "upgradedWrapAngleAlpha1PrimeDeg": 165.0
+  },
+  "numericalTargets": {
+    "velocityV": { "value": 13.665928043115601, "unit": "m/s", "relTol": 0.01 },
+    "tangentialForceFt": { "value": 365.8734323951617, "unit": "N", "relTol": 0.01 },
+    "initialTensionF0": { "value": 500.0, "unit": "N", "relTol": 0.01 },
+    "tightSideForceF1": { "value": 682.9367161975808, "unit": "N", "relTol": 0.01 },
+    "slackSideForceF2": { "value": 317.06328380241916, "unit": "N", "relTol": 0.01 },
+    "shaftRadialForceFr": { "value": 961.1112161124315, "unit": "N", "relTol": 0.01 },
+    "wrapAngleAlpha1": { "value": 147.9375, "unit": "deg", "relTol": 0.01 },
+    "beltLengthL": { "value": 2935.6262747038663, "unit": "mm", "relTol": 0.01 },
+    "bendingFrequency": { "value": 4.655200207490363, "unit": "Hz", "relTol": 0.01 },
+    "maxStressSigmaMax": { "value": 8.474060009625491, "unit": "MPa", "relTol": 0.01 },
+    "minFrictionCoeffFmin": { "value": 0.2971734560757909, "unit": "1", "relTol": 0.01 }
+  },
+  "standardSelections": {
+    "eulerAntiSlipPassed": true,
+    "stressCheckPassed": true
+  }
+}

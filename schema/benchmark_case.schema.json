@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/22143141-debug/eword-mech-bench/schema/benchmark_case.schema.json",
+  "title": "EWORD Mechanical Engineering Benchmark Case",
+  "type": "object",
+  "required": [
+    "caseId",
+    "domain",
+    "titleEn",
+    "titleVi",
+    "sourceReference",
+    "input",
+    "numericalTargets",
+    "standardSelections"
+  ],
+  "properties": {
+    "caseId": { "type": "string", "minLength": 3 },
+    "domain": {
+      "type": "string",
+      "enum": ["belt_drive", "shaft_3d", "eccentric_bolts", "beam_2d", "gear_drive"]
+    },
+    "titleEn": { "type": "string" },
+    "titleVi": { "type": "string" },
+    "sourceReference": {
+      "type": "object",
+      "required": ["course", "standards"],
+      "properties": {
+        "course": { "type": "string" },
+        "standards": { "type": "array", "items": { "type": "string" } },
+        "referenceText": { "type": "string" }
+      }
+    },
+    "signConvention": { "type": "object" },
+    "input": { "type": "object" },
+    "numericalTargets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "unit", "relTol"],
+        "properties": {
+          "value": { "type": "number" },
+          "unit": { "type": "string" },
+          "relTol": { "type": "number", "minimum": 0 },
+          "absTol": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "equilibriumConstraint": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["shaft_3d_reactions", "bolt_group_shear"] },
+        "toleranceN": { "type": "number", "minimum": 0 },
+        "toleranceNmm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "standardSelections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "array"]
+      }
+    }
+  }
+}
